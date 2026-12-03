@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>素材来源 · BLTS</title>
+  <link rel="stylesheet" href="/style.css"><link rel="icon" href="/grokbot.png">
+  <script type="module" src="/desk.js"></script>
+</head>
+<body>
+  <header class="bar"><nav aria-label="BLTS 工作台"><div role="tablist" aria-label="工作区">
+    <button type="button" class="tab current" id="sources-tab" role="tab" aria-selected="true" aria-controls="sources"><img src="/grokbot.png" alt="GrokBot">素材来源</button>
+    <button type="button" class="tab" id="writing-tab" role="tab" aria-controls="writing" aria-selected="false">Gemini 写文案</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" disabled>GrokBot 预览与发 X</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" disabled>Gemini 预览与发小红书、公众号</button>
+  </div></nav></header>
+  <main id="sources" role="tabpanel" aria-labelledby="sources-tab">
+    <section class="shelf daily" aria-labelledby="daily-heading">
+      <header class="sectionhead"><h2 id="daily-heading">每日汇总</h2><span class="rule"></span>
+        <div class="tools"><span class="stats" aria-live="polite"><span><strong id="total">—</strong> 条</span><span><strong id="received">—</strong> 已交付</span></span>
+          <span id="stamp" role="status">读取中…</span><button type="button" id="refresh" aria-label="刷新素材" title="刷新素材"><span data-icon="refresh"></span></button></div>
+      </header>
+      <div class="columns" id="daily"></div>
+    </section>
+    <section class="shelf accounts" aria-labelledby="accounts-heading">
+      <header class="sectionhead"><h2 id="accounts-heading">关注账号</h2><span class="rule"></span><span id="account-state" class="section-note">近期帖子</span></header>
+      <div class="columns" id="accounts"></div>
+    </section>
+  </main>
+  <main id="writing" role="tabpanel" aria-labelledby="writing-tab" hidden>
+    <section class="write-form" aria-label="单平台写稿">
+      <label>来源<select id="write-source"></select></label>
+      <label>选题<select id="write-item"></select></label>
+      <fieldset id="write-platform"><legend>本次写哪个平台</legend>
+        <label><input type="radio" name="platform" value="x"> 写 X</label>
+        <label><input type="radio" name="platform" value="xhs"> 写小红书</label>
+      </fieldset>
+      <label>补充要求（可选）<textarea id="write-note" maxlength="6000" rows="2"></textarea></label>
+      <div><button type="button" id="write-send" disabled>交给 Gemini</button> <span id="write-status" role="status"></span></div>
+    </section>
+    <section class="write-history" aria-label="本机写稿任务">
+      <label>写稿任务<select id="write-history"><option value="">选择任务</option></select></label>
+      <button type="button" id="write-reload">刷新任务</button>
+      <div id="write-detail" hidden><p id="write-job-status"></p>
+        <button type="button" id="write-retry" hidden>交给固定 Gemini 会话</button>
+        <pre id="write-draft" hidden></pre>
+        <button type="button" id="write-check" hidden>检查违禁词与重复片段</button><pre id="write-check-result" aria-live="polite"></pre>
+      </div>
+    </section>
+  </main>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <header class="reader-head"><div><p id="reader-origin"></p><h2 id="reader-title"></h2><p id="reader-info"></p></div>
+      <button type="button" class="icon-button" id="close-reader" aria-label="关闭列表" title="关闭列表"><span data-icon="close"></span></button></header>
+    <div id="reader-body" tabindex="0" aria-label="完整条目列表"></div>
+  </dialog>
+</body>
+</html>

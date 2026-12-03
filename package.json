@@ -1,0 +1,14 @@
+{
+  "name": "dsh-blts-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BLTS source board and Antigravity writing workflow for DeepSeek Harness",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node start.mjs",
+    "serve": "node server.mjs",
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node --test test/smoke.test.mjs"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "producer": "Antigravity",
+  "updatedAt": "2026-12-03T12:00:00+08:00",
+  "items": [
+    {
+      "title": "示例素材，请替换为实际交付内容",
+      "url": "https://example.com/story",
+      "author": "示例来源",
+      "publishedAt": "2026-12-03T11:00:00+08:00",
+      "summary": "这里填写已整理的素材摘要。"
+    }
+  ]
+}

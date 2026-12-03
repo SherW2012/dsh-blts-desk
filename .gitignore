@@ -1,0 +1,21 @@
+# Local content and bindings
+/data/
+/vault/
+/writing-routes.json
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.tmp
+
+# Tools and generated packages
+node_modules/
+coverage/
+*.tgz
+*.zip
+.DS_Store
+Thumbs.db
